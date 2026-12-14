@@ -15,8 +15,9 @@ through GitHub Actions. Run `npm run build -- --base /git-reveal/` to reproduce
 the Pages build locally.
 
 Both commands render each `.gv` file under `public/images/` to a sibling `.svg`.
-The pinned `@viz-js/viz` package includes Graphviz 12.2.1. Check branch labels
-and arrow routing against the existing diagrams before upgrading it.
+The pinned `@viz-js/viz` package includes Graphviz 16.1.0. The renderer restores
+fractional SVG viewBoxes and the original baselines of single-run Courier table
+rows. Check table labels, branch labels and arrow routing when upgrading.
 The dev server watches for changes to the sources.
 Run `npm run graphviz` to regenerate the diagrams without starting Slidev.
 Edit the `.gv` files and commit the corresponding SVG changes alongside them.
