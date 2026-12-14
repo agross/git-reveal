@@ -368,7 +368,7 @@ $ git <span class="alt-off">checkout</span><span class="alt-on">switch --detach<
 You are in 'detached HEAD' state. You can look
 around, make experimental changes and commit them…</span><span class="alt-on">HEAD is now at deadbeef</span></pre>
 
-![](/images/branching/8-detached-HEAD.svg)
+![HEAD points directly at a commit](/images/branching/8-detached-HEAD.svg)
 
 You're on no branch when you `checkout` a SHA, tag or remote branch.
 
@@ -403,7 +403,7 @@ nested: true
 
 <pre>$ git commit --amend -m 'C was bad'</pre>
 
-![](/images/rewriting/amend.svg)
+![The HEAD commit was changed to derived commit](/images/rewriting/amend.svg)
 
 ---
 nested: true
@@ -416,7 +416,7 @@ nested: true
 # Like a pro:
 $ git reset --hard HEAD~</pre>
 
-![](/images/rewriting/reset.svg)
+![A commit was removed from a branch](/images/rewriting/reset.svg)
 
 ---
 nested: true
@@ -426,7 +426,7 @@ nested: true
 
 <pre>$ git revert [--no-commit] B</pre>
 
-![](/images/rewriting/revert.svg)
+![Reverting adds a new commit](/images/rewriting/revert.svg)
 
 ---
 nested: true
@@ -476,7 +476,7 @@ class: wide-heading
 $ git <span class="alt-off">checkout</span><span class="alt-on">switch</span> <span class="highlight">topic</span>
 $ git rebase master</pre>
 
-![](/images/integration/diverged-history-rebase.svg)
+![Rebasing rewrites commits to a new ancestor](/images/integration/diverged-history-rebase.svg)
 
 Commits `C`, `D` and `E` are copied on top of `master` as `C'`, `D'` and `E'`.
 
@@ -499,7 +499,7 @@ nested: true
 
 How to get rid of `C` when rebasing `client` on `master`?
 
-![](/images/branching/rebase-onto-1.svg)
+![Rebase --onto example](/images/branching/rebase-onto-1.svg)
 
 ---
 nested: true
@@ -509,7 +509,7 @@ nested: true
 
 <pre>$ git rebase --onto master server client</pre>
 
-![](/images/branching/rebase-onto-2.svg)
+![Rebase --onto example](/images/branching/rebase-onto-2.svg)
 
 ---
 nested: true
@@ -611,7 +611,7 @@ nested: true
 
 ## Diverged History
 
-![](/images/integration/diverged-history.svg)
+![Graph with diverged branches](/images/integration/diverged-history.svg)
 
 ---
 nested: true
@@ -627,7 +627,7 @@ nested: true
 $ git <span class="alt-off">checkout</span><span class="alt-on">switch</span> <span class="highlight">master</span>
 $ git merge topic</pre>
 
-![](/images/integration/diverged-history-merge.svg)
+![Graph with diverged branches that were merged](/images/integration/diverged-history-merge.svg)
 
 <p>
   <strong>
@@ -652,7 +652,7 @@ nested: true
 # Like a pro (covers <Link :to="47">recursive</Link> and <Link :to="50">ff merges</Link>):
 $ git reset --hard <span class="highlight">@@{1}</span></pre>
 
-![](/images/integration/diverged-history.svg)
+![Graph with diverged branches](/images/integration/diverged-history.svg)
 
 ---
 nested: true
@@ -660,7 +660,7 @@ nested: true
 
 ## Linear History
 
-![](/images/integration/linear-history.svg)
+![Graph with branches in linear relationship](/images/integration/linear-history.svg)
 
 ---
 nested: true
@@ -676,7 +676,7 @@ nested: true
 $ git <span class="alt-off">checkout</span><span class="alt-on">switch</span> <span class="highlight">master</span>
 $ git merge topic</pre>
 
-![](/images/integration/linear-history-merge.svg)
+![Graph with 2 branches pointing at the same commit after merge](/images/integration/linear-history-merge.svg)
 
 <strong>Fast-forward merge:</strong> The `master` pointer can be moved from `C` to `E`
 without losing commits reachable from `master`.
@@ -717,7 +717,7 @@ nested: true
 
 <pre>$ git merge --squash [--commit] topic</pre>
 
-<img src="/images/integration/squash-merge.svg" style="width: 75%" />
+![Graph with diverged branches after squash merge](/images/integration/squash-merge.svg)
 
 Merge `HEAD`'s and `topic`'s snapshot, create a new commit, but only assign `HEAD` as its parent.
 
@@ -729,7 +729,7 @@ nested: true
 
 <pre>$ git merge perf css report</pre>
 
-<img src="/images/integration/octopus-merge.svg" style="width: 60%" />
+![Graph with diverged branches after octopus merge](/images/integration/octopus-merge.svg)
 
 Integrate any number of non-conflicting branches with a single merge commit.
 
@@ -741,7 +741,7 @@ nested: true
 
 <pre>$ git cherry-pick [--no-commit] D</pre>
 
-![](/images/integration/cherry-pick.svg)
+![Graph with diverged branches after cherry-picking commit D](/images/integration/cherry-pick.svg)
 
 Apply a commit from somewhere else.
 
@@ -777,10 +777,10 @@ nested: true
 
 ## Branches Provide Isolation
 
-![](/images/branching-strategies/feature-branches.svg)
+![Graph with long-lived master and develop branches and short-lived topic branch](/images/branching-strategies/feature-branches.svg)
 
 - <code><Link :to="47">git merge</Link></code> if you want to keep information about integrated branches
-- <code><Link :to="35">git rebase</Link></code> if you do not care
+- <code><Link :to="36">git rebase</Link></code> if you do not care
 
 ---
 nested: true
@@ -788,7 +788,7 @@ nested: true
 
 ## <a href="https://www.endoflineblog.com/oneflow-a-git-branching-model-and-workflow" target="_blank">OneFlow</a> – Features
 
-![](/media/feature-branch-rebase-and-merge-final.png)
+![OneFlow graph after rebase and merge of a feature branch](/media/feature-branch-rebase-and-merge-final.png)
 
 ---
 nested: true
@@ -796,7 +796,7 @@ nested: true
 
 ## <a href="https://www.endoflineblog.com/oneflow-a-git-branching-model-and-workflow" target="_blank">OneFlow</a> – Releases
 
-![](/media/release-branch-merge-final.png)
+![OneFlow graph after releaseing a stabilization branch](/media/release-branch-merge-final.png)
 
 ---
 nested: true
@@ -804,7 +804,7 @@ nested: true
 
 ## <a href="https://www.endoflineblog.com/oneflow-a-git-branching-model-and-workflow" target="_blank">OneFlow</a> – Hotfixes
 
-![](/media/hotfix-branch-merge-final.png)
+![OneFlow graph after releaseing a hotfix](/media/hotfix-branch-merge-final.png)
 
 ---
 nested: true
@@ -844,7 +844,7 @@ nested: true
 
 ## <a href="https://www.gerritcodereview.com/" target="_blank">Gerrit</a>
 
-![](/media/gitgerrit-webinar-lm-20130126-series-2-final-workflow.png)
+![Gerrit example](/media/gitgerrit-webinar-lm-20130126-series-2-final-workflow.png)
 
 ---
 
