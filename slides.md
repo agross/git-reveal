@@ -345,7 +345,11 @@ nested: true
 
 ## Detached `HEAD`
 
-<img alt="A detached head of a sculpture" src="/media/Roman_-_Portrait_of_the_Emperor_Marcus_Aurelius_-_Walters_23215.jpg" style="object-fit: cover; height: 700px; width: 70%" />
+<img
+  alt="The detached head of Marcus Aurelius on a mounting post"
+  src="/media/Roman_-_Portrait_of_the_Emperor_Marcus_Aurelius_-_Walters_23215.jpg"
+  style="object-fit: cover; width: 610px; aspect-ratio: 1"
+/>
 
 ---
 nested: true
