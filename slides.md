@@ -5,6 +5,11 @@ author: Alexander Groß
 aspectRatio: 4/3
 canvasWidth: 1024
 colorSchema: light
+fonts:
+  sans: Lato
+  custom: News Cycle
+  weights: '400,700'
+  italic: true
 browserExporter: true
 favicon: /media/favicon.ico
 defaults:

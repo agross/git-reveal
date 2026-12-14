@@ -8,8 +8,6 @@
     "graphviz": "node scripts/graphviz.mjs"
   },
   "dependencies": {
-    "@fontsource/lato": "^5.2.0",
-    "@fontsource/news-cycle": "^5.2.0",
     "@slidev/cli": "https://pkg.pr.new/@slidev/cli@5710ec5982dc7a453091e2e77873de223fc7fa7c",
     "vue": "^3.5.0"
   },

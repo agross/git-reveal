@@ -29,6 +29,9 @@ The deck uses the [Slidev PR #2941](https://github.com/slidevjs/slidev/pull/2941
 preview at commit `5710ec5982dc7a453091e2e77873de223fc7fa7c` for 2D navigation.
 Keep the CLI, client, parser and types on the same revision when updating.
 
+Slidev loads Lato and News Cycle from Google Fonts, requiring internet access
+when the fonts are not cached.
+
 The opening slide loads the xkcd comic and
 Reddit image directly from their original sites. The credits reuse the online comic.
 Embedded tweets need internet access and retain their original text and links

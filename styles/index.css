@@ -1,9 +1,3 @@
-@import '@fontsource/lato/latin-400.css';
-@import '@fontsource/lato/latin-400-italic.css';
-@import '@fontsource/lato/latin-700.css';
-@import '@fontsource/lato/latin-700-italic.css';
-@import '@fontsource/news-cycle/latin-400.css';
-
 :root {
   --slidev-slide-container-background: white;
 }
