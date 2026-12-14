@@ -1,0 +1,24 @@
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: [
+    'config:recommended',
+    ':automergeBranch',
+    ':automergeMinor',
+    ':disableDigestUpdates',
+    ':disableRateLimiting',
+    ':enableVulnerabilityAlerts',
+    ':maintainLockFilesWeekly',
+    ':rebaseStalePrs',
+    ':semanticCommitsDisabled',
+  ],
+  labels: [
+    'dependencies',
+  ],
+  packageRules: [
+    {
+      // Check branch labels and arrow routing before merging Graphviz updates.
+      matchPackageNames: ['@viz-js/viz'],
+      automerge: false,
+    },
+  ],
+}

@@ -2,14 +2,14 @@ name: Deploy slides to GitHub Pages
 
 on:
   push:
-    branches: [gh-pages]
+    branches: [gh-pages, 'renovate/**']
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/heads/renovate/') && github.ref || 'pages' }}
   cancel-in-progress: false
 
 jobs:
@@ -26,10 +26,12 @@ jobs:
       - run: npm ci
       - run: npm run build -- --base /${{ github.event.repository.name }}/
       - uses: actions/upload-pages-artifact@v5
+        if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/gh-pages'
         with:
           path: dist
 
   deploy:
+    if: github.event_name == 'workflow_dispatch' || github.ref == 'refs/heads/gh-pages'
     needs: build
     runs-on: ubuntu-latest
     permissions:
