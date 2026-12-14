@@ -1,0 +1,73 @@
+graph Git {
+  // Keep the node centers and outgoing curves in points.
+  layout=nop2
+  bgcolor="transparent"
+
+  edge [color="#8f8a83"
+        dir="forward"
+        penwidth=2]
+  node [shape=box
+        style="filled"
+        fillcolor="#e93a1d"
+        fontname="Menlo, Monaco, Consolas, Lucida Console, Courier New, monospace"
+        fontsize=20
+        fontcolor="#ffffff"
+        margin=".4,.2222"
+        width=2.403
+        penwidth=0]
+
+  blessed [width=2.486
+           fillcolor="#c8a036"
+           label="blessed\nrepository"
+           pos="521.5,328!"]
+
+  dictator [margin=".4,.2361"
+            fillcolor="#e93a1d"
+            label="dictator"
+            pos="89.5,328!"]
+
+  node [fillcolor="#3e8f99"
+        margin=".4,.2361"
+        width=2.486]
+  lt1 [label="lieutenant"
+       pos="89.5,184!"]
+  lt2 [label="lieutenant"
+       pos="305.5,184!"]
+
+  node [fillcolor="#f0efe8"
+        margin=".4,.2222"
+        width=2.403
+        fontcolor="#000000"]
+  dev1 [label="developer\npublic"
+        pos="89.5,40!"]
+  dev2 [label="developer\npublic"
+        pos="305.5,40!"]
+  dev3 [label="developer\npublic",
+        pos="521.5,40!"]
+
+  dictator -- blessed
+  lt1 -- dictator
+  lt2 -- dictator
+  dev1 -- lt1
+  dev2 -- lt1
+  dev3 -- lt2
+
+  edge [color="#8f8a8364"]
+  splines=true
+  // Route the leftmost developer's arrow above lt2 and between the lieutenants.
+  blessed:s -- dev1:ne [
+    pos="e,176.5,80 521.5,288 521.5,288 263.39,265.2 212.8,216.2 194.43,198.41 181.86,118.89 177.86,90.29"
+  ]
+  blessed:s -- dev2:ne [
+    pos="e,392.5,80 521.5,288 521.5,288 422.29,128.04 397.88,88.67"
+  ]
+  blessed:s -- dev3 [
+    pos="e,521.5,80.12 521.5,288 521.5,288 521.5,162.92 521.5,90.42"
+  ]
+  blessed:s -- lt1:ne [
+    pos="e,179.5,213 521.5,288 521.5,288 245.44,227.46 189.37,215.16"
+  ]
+  blessed:s -- lt2:ne [
+    pos="e,395.4,213 521.5,288 521.5,288 454.49,259.65 403.44,219.54"
+  ]
+}

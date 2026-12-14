@@ -1,45 +1,19 @@
 {
-  "name": "reveal.js",
-  "version": "3.8.0",
-  "description": "The HTML Presentation Framework",
-  "homepage": "http://revealjs.com",
-  "subdomain": "revealjs",
-  "main": "js/reveal.js",
+  "name": "git-training",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "test": "grunt test",
-    "start": "grunt serve",
-    "build": "grunt"
+    "dev": "slidev slides.md",
+    "build": "slidev build slides.md",
+    "graphviz": "node scripts/graphviz.mjs"
   },
-  "author": {
-    "name": "Hakim El Hattab",
-    "email": "hakim.elhattab@gmail.com",
-    "web": "http://hakim.se"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git://github.com/hakimel/reveal.js.git"
-  },
-  "engines": {
-    "node": ">=9.0.0"
+  "dependencies": {
+    "@fontsource/lato": "^5.2.0",
+    "@fontsource/news-cycle": "^5.2.0",
+    "@slidev/cli": "https://pkg.pr.new/@slidev/cli@5710ec5982dc7a453091e2e77873de223fc7fa7c",
+    "vue": "^3.5.0"
   },
   "devDependencies": {
-    "express": "^5.1.0",
-    "grunt": "^1.4.1",
-    "grunt-autoprefixer": "^3.0.4",
-    "grunt-cli": "^1.4.3",
-    "grunt-contrib-connect": "^2.1.0",
-    "grunt-contrib-cssmin": "^3.0.0",
-    "grunt-contrib-jshint": "^3.2.0",
-    "grunt-contrib-qunit": "^3.1.0",
-    "grunt-contrib-uglify": "^3.4.0",
-    "grunt-contrib-watch": "^1.1.0",
-    "grunt-graphviz": "^0.1.1",
-    "grunt-sass": "^3.1.0",
-    "grunt-zip": "~1.0.0",
-    "load-grunt-tasks": "^4.0.0",
-    "mustache": "^2.3.2",
-    "node-sass": "^9.0.0",
-    "socket.io": "^2.4.1"
-  },
-  "license": "MIT"
+    "@viz-js/viz": "3.12.0"
+  }
 }

@@ -1,0 +1,248 @@
+@import '@fontsource/lato/latin-400.css';
+@import '@fontsource/lato/latin-400-italic.css';
+@import '@fontsource/lato/latin-700.css';
+@import '@fontsource/lato/latin-700-italic.css';
+@import '@fontsource/news-cycle/latin-400.css';
+
+:root {
+  --slidev-slide-container-background: white;
+}
+
+/* Slidev scales the canvas after layout. Size it to fill the player before
+   transitions run, keeping the deck's original text and diagram scale. */
+#slide-container {
+  container-type: size;
+
+  > #slide-content {
+    min-width: calc(100cqw / var(--slidev-slide-scale));
+    min-height: calc(100cqh / var(--slidev-slide-scale));
+  }
+}
+
+.slidev-layout.git {
+  @apply flex flex-col items-center justify-center h-full text-center;
+  /* Reveal reserved 10% of its canvas for the outer margin. */
+  --content-width: calc(1024px * .9);
+  --spacing: 18px;
+  container-type: inline-size;
+  gap: var(--spacing);
+  padding: 32px 42px;
+  color: black;
+  background: white;
+  font: 32.4px/1.3 Lato, sans-serif;
+}
+
+.git {
+  --accent: #0073cf;
+
+  &.dark-slide { background: #2b2b2b; }
+  &.fry { background: center / cover url('/images/futurama-fry.jpg'); }
+
+  ::selection {
+    background: var(--accent);
+    color: white;
+    text-shadow: none;
+  }
+
+  > :is(h1, h2, h3, ul, p) { max-width: var(--content-width); }
+  &.wide-heading > :is(h2, h3) { max-width: calc(var(--content-width) + 180px); }
+
+  :is(h1, h2, h3) {
+    font-family: 'News Cycle', Impact, sans-serif;
+    font-weight: normal;
+    line-height: .9;
+    letter-spacing: .02em;
+    overflow-wrap: break-word;
+  }
+
+  h1 {
+    font-size: 3.77em;
+    text-shadow: 0 0 6px rgb(0 0 0 / 20%);
+  }
+
+  h2 {
+    font-size: 2.11em;
+    margin-bottom: calc(.5em - var(--spacing));
+  }
+
+  h3 {
+    font-size: 1.55em;
+    line-height: inherit;
+  }
+
+  ul {
+    @apply text-left list-disc;
+    padding-left: 1em;
+
+    &:has(.long-lines) {
+      max-width: 1124px;
+      .long-lines { font-size: min(.92em, 2.62cqw); }
+    }
+  }
+
+  li pre { margin: var(--spacing) 0; }
+
+  a {
+    color: #003478;
+    text-decoration: none;
+    transition: color .5s ease;
+
+    &:hover, &:active {
+      color: var(--accent);
+      text-shadow: none;
+    }
+
+    &:hover img { box-shadow: 0 0 20px rgb(0 0 0 / 55%); }
+  }
+
+  blockquote {
+    @apply relative text-left italic;
+    width: min(100%, calc(var(--content-width) * .8 + 9px));
+    padding: 4.5px;
+    background: rgb(255 255 255 / 5%);
+    box-shadow: 0 0 2px rgb(0 0 0 / 20%);
+
+    p { margin: var(--spacing) 0; }
+  }
+
+  h1 + blockquote {
+    margin-top: calc(3em - var(--spacing));
+    margin-bottom: var(--spacing);
+  }
+
+  code, pre {
+    font: .92em/34.56px 'Liga Meslo LG S', Menlo, Monaco, Consolas, 'Lucida Console', 'Courier New', monospace;
+  }
+
+  code {
+    background: #f0efe8;
+    border: 1px solid #c8c4aa;
+    border-radius: 3px;
+    padding: .05em .1em;
+  }
+
+  p code { display: inline-block; }
+
+  pre {
+    @apply w-full text-left whitespace-pre-wrap;
+    max-width: var(--content-width);
+    padding: 13.5px 12px;
+    box-shadow: 0 5px 15px rgb(0 0 0 / 15%);
+    background: #3f3f3f;
+    color: white;
+    overflow-wrap: anywhere;
+
+    a { color: white; }
+
+    /* Let long examples use the extra space on wide screens. */
+    &.long-lines {
+      max-width: 1090px;
+      font-size: min(.92em, 2.7cqw);
+    }
+
+    &.long-command {
+      max-width: 980px;
+      font-size: min(.92em, 3cqw);
+    }
+  }
+
+  h3 + .badge.offset { margin-top: 45px; }
+
+  pre .highlight, .badge .alt-off {
+    --glow: 0 0 10px var(--accent);
+    text-shadow: var(--glow), var(--glow), var(--glow), var(--glow), var(--glow), var(--glow);
+  }
+
+  img {
+    @apply max-w-full max-h-full object-contain m-auto;
+    transition: box-shadow .5s ease;
+  }
+
+  > :is(img, a:has(img), p:has(> img:only-child)) {
+    @apply flex justify-center min-h-0 max-w-full;
+  }
+
+  > :is(p, a) > img:only-child { min-height: 0; }
+
+  > p:has(> img[src*="/images/internals/"]) {
+    max-width: min(100%, calc(var(--content-width) * .95));
+  }
+
+  > p:has(> a:only-child img) {
+    @apply flex min-h-0 max-w-full;
+  }
+
+  > p > a:has(img) {
+    @apply flex min-w-0;
+  }
+
+  .inline-images {
+    font-size: 24px;
+
+    img {
+      @apply inline align-middle;
+      height: 1em;
+    }
+
+    a:hover img { box-shadow: none; }
+  }
+
+  .twitter-tweet-rendered {
+    @apply overflow-auto shrink-0;
+    zoom: .78;
+    max-height: 760px;
+  }
+
+  .cross-fade {
+    @apply relative w-full;
+    height: 500px;
+
+    > * {
+      @apply absolute inset-0 opacity-0;
+      animation: fade-four 64s infinite;
+
+      &:nth-child(2) { animation-delay: 16s; }
+      &:nth-child(3) { animation-delay: 32s; }
+      &:nth-child(4) { animation-delay: 48s; }
+    }
+  }
+
+  .badge {
+    @apply relative;
+
+    .alt-off { display: none; }
+
+    > button {
+      @apply absolute right-0 top-0 cursor-pointer select-none;
+      font: inherit;
+      transform: rotate(10deg) translate(10%, -10px);
+      background: white;
+      border: .1em solid var(--accent);
+      border-radius: .2em;
+      box-shadow: 1px 2px 16px 1px #333;
+      color: var(--accent);
+      letter-spacing: normal;
+      padding: .2em;
+      transition: background-color .15s, color .15s;
+
+      @media print { display: none; }
+    }
+
+    &.alt {
+      .alt-on { display: none; }
+      .alt-off { display: inline; }
+
+      > button {
+        background: var(--accent);
+        color: white;
+      }
+    }
+
+    &.offset > button { transform: rotate(6deg) translate(10%, -45px); }
+  }
+}
+
+@keyframes fade-four {
+  1.5625%, 25% { opacity: 1; }
+  26.5625%, 100% { opacity: 0; }
+}
