@@ -8,7 +8,7 @@
     "graphviz": "node scripts/graphviz.mjs"
   },
   "dependencies": {
-    "@slidev/cli": "https://pkg.pr.new/@slidev/cli@5710ec5982dc7a453091e2e77873de223fc7fa7c",
+    "@slidev/cli": "53.4.0",
     "vue": "^3.5.0"
   },
   "devDependencies": {

@@ -25,9 +25,8 @@ Edit the `.gv` files and commit the corresponding SVG changes alongside them.
 Left and right select topics. Up and down move inside a topic. Space steps through
 every slide. Press O for the grid. Click a Git version badge to switch commands.
 
-The deck uses the [Slidev PR #2941](https://github.com/slidevjs/slidev/pull/2941)
-preview at commit `5710ec5982dc7a453091e2e77873de223fc7fa7c` for 2D navigation.
-Keep the CLI, client, parser and types on the same revision when updating.
+Slidev 53.4.0 introduced 2D navigation. Set `nested: true` in a slide's
+frontmatter to place it below the preceding slide in the same topic.
 
 Slidev loads Lato and News Cycle from Google Fonts, requiring internet access
 when the fonts are not cached.
