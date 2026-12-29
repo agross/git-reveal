@@ -1,5 +1,6 @@
 ---
 theme: none
+math: false
 title: Git
 author: Alexander Groß
 aspectRatio: 4/3
