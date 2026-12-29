@@ -22,7 +22,9 @@ The dev server watches for changes to the sources.
 Run `npm run graphviz` to regenerate the diagrams without starting Slidev.
 Edit the `.gv` files and commit the corresponding SVG changes alongside them.
 
-Left and right select topics. Up and down move inside a topic. Space steps through
+Left and right open each topic at the top on the first visit. Returning to a
+topic restores its last visited slide until you reload the deck.
+Up and down move inside a topic. Space steps through
 every slide. Press O for the grid. Click a Git version badge to switch commands.
 
 Slidev 53.4.0 introduced 2D navigation. Set `nested: true` in a slide's
