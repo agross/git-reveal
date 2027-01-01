@@ -802,7 +802,7 @@ nested: true
 
 ## <a href="https://www.endoflineblog.com/oneflow-a-git-branching-model-and-workflow" target="_blank">OneFlow</a> – Releases
 
-![OneFlow graph after releaseing a stabilization branch](/media/release-branch-merge-final.png)
+![OneFlow graph after releasing a stabilization branch](/media/release-branch-merge-final.png)
 
 ---
 nested: true
@@ -810,7 +810,7 @@ nested: true
 
 ## <a href="https://www.endoflineblog.com/oneflow-a-git-branching-model-and-workflow" target="_blank">OneFlow</a> – Hotfixes
 
-![OneFlow graph after releaseing a hotfix](/media/hotfix-branch-merge-final.png)
+![OneFlow graph after releasing a hotfix](/media/hotfix-branch-merge-final.png)
 
 ---
 nested: true
